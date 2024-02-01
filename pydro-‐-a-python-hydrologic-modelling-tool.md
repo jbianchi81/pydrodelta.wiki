@@ -12,9 +12,9 @@ Modelling plans are set up using schema-validated YAML files. [Templates](https:
 
 The execution of modelling plans may be done from the command line using the [CLI](https://github.com/jbianchi81/pydrodelta/wiki/pydro-CLI) just choosing the desired command (either run-plan or run-analysis) and pointing to the desired YAML file. A set of options (which can be seen with the --help flag) may be used to generate additional outputs, such as csv files, json files, topology graphs and timeseries plots.
 
-## Python class-based API
+## Python class-based [API](https://github.com/jbianchi81/pydrodelta/wiki/pydro-API-reference)
 
-Instead of using the CLI, a user with some Python programming skills may choose use the public pydro classes and functions, either from the Python console, a Jupyter notebook, a Python script or from another Python application. In this way, pydro can be integrated with other Python tools, including data import/export, statistical analysis, plotting, and other modelling tools. To store timeseries data pydro uses the popular [DataFrame](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html) class from package pandas.
+Instead of using the CLI, a user with some Python programming skills may choose use the public [pydro classes and functions](https://github.com/jbianchi81/pydrodelta/wiki/pydro-API-reference), either from the Python console, a Jupyter notebook, a Python script or from another Python application. In this way, pydro can be integrated with other Python tools, including data import/export, statistical analysis, plotting, and other modelling tools. To store timeseries data pydro uses the popular [DataFrame](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html) class from package pandas.
 
 ## Perform input data analysis to generate adequate model input series
 
