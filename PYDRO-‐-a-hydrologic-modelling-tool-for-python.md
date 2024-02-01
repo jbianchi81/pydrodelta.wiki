@@ -14,6 +14,10 @@ Modelling plans are set up using schema-validated YAML files. Templates and exam
 
 The execution of modelling plans may be done from the command line using the CLI just choosing the desired command (either run-plan or run-analysis) and pointing to the desired YAML file. A set of options (which can be seen with the --help flag) may be used to generate additional outputs, such as csv files, json files, topology graphs and timeseries plots.
 
+### Python class-based API
+
+Instead of using the CLI, a user with some knowledge of Python language may create and execute analysis and modelling plans from within Python using the class-based API. Either from the Python console, a Jupyter notebook, a Python script or from another Python application, __PYDRO__ classes may be imported, instantiated, its properties accessed and its methods called. In this way, __PYDRO__ can be integrated with other Pyhton tools, including data import/export, statistical analysis, plotting, and other modelling tools. To store timeseries data __PYDRO__ uses the popular [DataFrame](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html) class from package _pandas_.
+
 ### Perform input data analysis to generate adequate model input series
 
 Input data may be run through a series of fully configurable preprocessing steps such as:
@@ -26,4 +30,14 @@ Input data may be run through a series of fully configurable preprocessing steps
 - resampling to fit the required time step and time offset
 - optionally, set the start date, end date and forecast date as time offset relative to the present (in years, months, days and/or hours)
 
-### 
+### Export analysis result series
+
+Export _curated_ timeseries in various formats for use as input in other forecasting tools
+
+### Define a model topology by defining nodes, variables and procedures that link them
+
+The _PYDRO_ data model consists of two main parts: the __topology__ and the __procedures__ sequence. 
+
+The __topology__ defines a list of __nodes__ which represent stations and basins. These nodes are identified with a _node_id_ and must contain one or more __variables__ each, which represent the hydrologic observed/simulated properties at that node (such as discharge, precipitation, etc.). They are identified with a _variable_id_ and may contain one or more ordered __series__, which contain the timestamped values. If __series__ are missing from a __variable__, it is assumed that observations are not available for said variable at said node. Additionally, __series_prono__ may be defined to represent timeseries of said variable at said node that are originated by an external modelling procedure. If __series__ are available, said __series_prono__ may be fitted to the observed data by means of a linear model. Such a procedure may be useful to extend the temporal extent of the variable into the forecast horizon so as to cover the full time domain of the modelling __plan__. Finally, __series_sim__ may be defined as the place where simulated data (as a result of a __procedure__) will be stored.
+
+On the other hand, __procedures__ is an ordered list of __procedure__ elements, where each one 
