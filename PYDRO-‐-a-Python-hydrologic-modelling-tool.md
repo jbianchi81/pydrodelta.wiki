@@ -1,24 +1,22 @@
-# Intoduction
-
-## Purpose and goals
+# Purpose and goals
 
 This application is intended to serve as a multi-model, data-agnostic, multi-platform hydrologic cycle modelling tool for well trained hydrologists with considerable computer skills. While it is customized to use [alerta5DBIO](https://github.com/jbianchi81/alerta5DBIO) API as the data source, its agnostic design allows the use of simple csv, json or yaml files as input/output. In the future, additional data source types are planned to be added, such as WaterML 2.0 and OGC timeseries API.
 
-## Features
+# Features
 
-### Configurable via JSON / YAML
+## Configurable via JSON / YAML
 
 Modelling plans are set up using schema-validated YAML files. Templates and example plans are provided. The schema, which follows [JSONSchema draft 2020/12](https://json-schema.org/draft/2020-12/schema) metaschema, gives the valid values and the description of each property, and when editing with an IDE with some extensions (i.e. [VS Code](https://code.visualstudio.com/) with json-schema-validator and yaml), real-time validation will be activated to assist the user.
 
-### Simple Command line interface (CLI)
+## Simple Command line interface (CLI)
 
 The execution of modelling plans may be done from the command line using the CLI just choosing the desired command (either run-plan or run-analysis) and pointing to the desired YAML file. A set of options (which can be seen with the --help flag) may be used to generate additional outputs, such as csv files, json files, topology graphs and timeseries plots.
 
-### Python class-based API
+## Python class-based API
 
 Instead of using the CLI, a user with some knowledge of Python language may create and execute analysis and modelling plans from within Python using the class-based API. Either from the Python console, a Jupyter notebook, a Python script or from another Python application, __PYDRO__ classes may be imported, instantiated, its properties accessed and its methods called. In this way, __PYDRO__ can be integrated with other Pyhton tools, including data import/export, statistical analysis, plotting, and other modelling tools. To store timeseries data __PYDRO__ uses the popular [DataFrame](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html) class from package _pandas_.
 
-### Perform input data analysis to generate adequate model input series
+## Perform input data analysis to generate adequate model input series
 
 Input data may be run through a series of fully configurable preprocessing steps such as:
 
@@ -30,11 +28,11 @@ Input data may be run through a series of fully configurable preprocessing steps
 - resampling to fit the required time step and time offset
 - optionally, set the start date, end date and forecast date as time offset relative to the present (in years, months, days and/or hours)
 
-### Export analysis result series
+## Export analysis result series
 
 Export _curated_ timeseries in various formats for use as input in other forecasting tools
 
-### Define a model topology by defining nodes, variables and procedures that link them
+## Define a model topology by defining nodes, variables and procedures that link them
 
 The _PYDRO_ data model consists of two main parts: the __topology__ and the __procedures__ sequence. 
 
@@ -52,7 +50,7 @@ In addition to the boundaries + output configuration, the __procedure_function__
 
 The procedure sequence must be ordered so that, when it is run, the upstream nodes feed the downstream nodes with the required boundary data required for subsequent procedures until the last node of the topology is reached.
 
-### Write your own procedures by extending the __procedure_function__ class
+## Write your own procedures by extending the __procedure_function__ class
 
 The __procedure_function__ class defines an informal interface for concrete procedures. It defines how the parameters, the initial states, and the boundary conditions are set, and how the output is produced. Some of the procedures already implemented are:
 
