@@ -2,7 +2,7 @@
 
 ## Purpose and goals
 
-This application is intended to serve as a multi-model, data-agnostic, multi-platform, hydrologic modelling tool for well trained hydrologists with considerable computer skills. While it is customized to use [alerta5DBIO](https://github.com/jbianchi81/alerta5DBIO) API as the data source, its agnostic design allows the use of simple csv, json or yaml files as input/output. In the future, additional data source types may be added, such as WaterML 2.0 and OGC timeseries API.
+This application is intended to serve as a multi-model, data-agnostic, multi-platform hydrologic cycle modelling tool for well trained hydrologists with considerable computer skills. While it is customized to use [alerta5DBIO](https://github.com/jbianchi81/alerta5DBIO) API as the data source, its agnostic design allows the use of simple csv, json or yaml files as input/output. In the future, additional data source types may be added, such as WaterML 2.0 and OGC timeseries API.
 
 ## Features
 
@@ -40,4 +40,28 @@ The _PYDRO_ data model consists of two main parts: the __topology__ and the __pr
 
 The __topology__ defines a list of __nodes__ which represent stations and basins. These nodes are identified with a _node_id_ and must contain one or more __variables__ each, which represent the hydrologic observed/simulated properties at that node (such as discharge, precipitation, etc.). They are identified with a _variable_id_ and may contain one or more ordered __series__, which contain the timestamped values. If __series__ are missing from a __variable__, it is assumed that observations are not available for said variable at said node. Additionally, __series_prono__ may be defined to represent timeseries of said variable at said node that are originated by an external modelling procedure. If __series__ are available, said __series_prono__ may be fitted to the observed data by means of a linear model. Such a procedure may be useful to extend the temporal extent of the variable into the forecast horizon so as to cover the full time domain of the modelling __plan__. Finally, __series_sim__ may be defined as the place where simulated data (as a result of a __procedure__) will be stored.
 
-On the other hand, __procedures__ is an ordered list of __procedure__ elements, where each one 
+On the other hand, __procedures__ is an ordered list of __procedure__ elements, where each one has a _procedure_id_ and a _function_. The _function_ can be any of the classes that implement the __procedure_function__ interface, such as:
+
+- difference
+- linear_channel
+- polynomial
+- expression
+- hosh4p1lnash
+- linear_combination_2b
+- generic_linear_channel
+- hosh4p1l
+- linear_combination
+- gr4j
+- hosh4p1luh
+- linear_combination_4b
+- sac_enkf
+- sacramento_simplified
+- grp
+- junction
+- muskingumchannel
+- uh_linear_channel
+
+The __procedure_function__ uses a _boundaries_ dictionary that maps each procedure boundary (specific to each procedure type) to a node_id + variable_id tuple of the __topology. Similarly, a _outputs_ dictionary is used to map procedure outputs. In that way, elements in the topology get linked together with procedures. 
+
+The procedure sequence must be ordered so that, when it is run, the upstream nodes feed the downstream nodes with the required boundary data required for subsequent procedures until the last node of the topology is reached.
+ 
