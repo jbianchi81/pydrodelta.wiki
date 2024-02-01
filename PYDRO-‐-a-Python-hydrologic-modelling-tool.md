@@ -2,7 +2,7 @@
 
 ## Purpose and goals
 
-This application is intended to serve as a multi-model, data-agnostic, multi-platform hydrologic cycle modelling tool for well trained hydrologists with considerable computer skills. While it is customized to use [alerta5DBIO](https://github.com/jbianchi81/alerta5DBIO) API as the data source, its agnostic design allows the use of simple csv, json or yaml files as input/output. In the future, additional data source types may be added, such as WaterML 2.0 and OGC timeseries API.
+This application is intended to serve as a multi-model, data-agnostic, multi-platform hydrologic cycle modelling tool for well trained hydrologists with considerable computer skills. While it is customized to use [alerta5DBIO](https://github.com/jbianchi81/alerta5DBIO) API as the data source, its agnostic design allows the use of simple csv, json or yaml files as input/output. In the future, additional data source types are planned to be added, such as WaterML 2.0 and OGC timeseries API.
 
 ## Features
 
@@ -63,5 +63,14 @@ On the other hand, __procedures__ is an ordered list of __procedure__ elements, 
 
 The __procedure_function__ uses a _boundaries_ dictionary that maps each procedure boundary (specific to each procedure type) to a node_id + variable_id tuple of the __topology. Similarly, a _outputs_ dictionary is used to map procedure outputs. In that way, elements in the topology get linked together with procedures. 
 
+
+In addition to the boundaries + output configuration, the __procedure_function__ contains all the configuration required to run the procedure, such as:
+
+- model parameters (calibratable parameters)
+- additional, non-calibratable parameters (or model options)
+- initial conditions (initial states)
+
 The procedure sequence must be ordered so that, when it is run, the upstream nodes feed the downstream nodes with the required boundary data required for subsequent procedures until the last node of the topology is reached.
+
+
  
