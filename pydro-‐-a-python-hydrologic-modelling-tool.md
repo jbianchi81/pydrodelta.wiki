@@ -1,6 +1,6 @@
 # Purpose and goals
 
-This application is intended to serve as a multi-model, data-agnostic, multi-platform hydrologic cycle modelling tool for hydrologists with some computer skills. While it is optimized to interact with an [alerta5DBIO](https://github.com/jbianchi81/alerta5DBIO) instance as the data storage, its agnostic design allows the use of simple csv, json or yaml files. In the future, additional data source types are planned to be added, such as WaterML 2.0 and OGC timeseries API.
+This application is intended to serve as a multi-model, data-agnostic, multi-platform hydrologic cycle modelling tool for hydrologists with some computer skills. While it is optimized to interact with an [alerta5DBIO](https://github.com/jbianchi81/alerta5DBIO) instance as the main data storage (for observations and simulations/forecasts), its agnostic design allows the use of simple csv, json or yaml files. In the future, additional data source types are planned to be added, such as WaterML 2.0 and OGC timeseries API.
 
 # Features
 
