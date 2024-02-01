@@ -8,9 +8,9 @@ This application is intended to serve as a multi-model, data-agnostic, multi-pla
 
 Modelling plans are set up using schema-validated YAML files. [Templates](https://github.com/jbianchi81/pydrodelta/tree/main/data/templates) and [examples](https://github.com/jbianchi81/pydrodelta/tree/main/data/plans) are provided. The [schema](https://github.com/jbianchi81/pydrodelta/tree/main/data/schemas), which follows [JSONSchema draft 2020/12](https://json-schema.org/draft/2020-12/schema) metaschema, gives the valid values and the description of each property, so that when working with an IDE with some extensions (i.e. [VS Code](https://code.visualstudio.com/) with json-schema-validator and yaml), real-time validation will be activated to assist the user.
 
-## Simple Command line interface (CLI)
+## Simple Command line interface ([CLI](https://github.com/jbianchi81/pydrodelta/wiki/pydro-CLI))
 
-The execution of modelling plans may be done from the command line using the CLI just choosing the desired command (either run-plan or run-analysis) and pointing to the desired YAML file. A set of options (which can be seen with the --help flag) may be used to generate additional outputs, such as csv files, json files, topology graphs and timeseries plots.
+The execution of modelling plans may be done from the command line using the [CLI](https://github.com/jbianchi81/pydrodelta/wiki/pydro-CLI) just choosing the desired command (either run-plan or run-analysis) and pointing to the desired YAML file. A set of options (which can be seen with the --help flag) may be used to generate additional outputs, such as csv files, json files, topology graphs and timeseries plots.
 
 ## Python class-based API
 
