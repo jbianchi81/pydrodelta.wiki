@@ -32,7 +32,7 @@ Input data may be run through a series of fully configurable preprocessing steps
 
 Export _curated_ timeseries in various formats for use as input in other forecasting tools
 
-## Define a model topology by defining nodes, variables and procedures that link them
+## Create a model topology by defining nodes, variables and procedures that link them
 
 The _PYDRO_ data model consists of two main parts: the __topology__ and the __procedures__ sequence. 
 
