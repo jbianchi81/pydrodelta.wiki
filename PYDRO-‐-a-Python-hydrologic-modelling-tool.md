@@ -75,4 +75,22 @@ The __procedure_function__ class defines an informal interface for concrete proc
 - muskingumchannel
 - uh_linear_channel
  
- 
+# Credits
+
+Programa de Sistemas de Información y Alerta Hidrológico
+
+Laboratorio de Hidrología
+
+Instituto Nacional del Agua
+
+Ezeiza
+
+Argentina
+
+2024
+
+## Contacts
+
+- web: https://www.ina.gov.ar/siyah/index.php
+
+- email: jbianchi@ina.gob.ar
