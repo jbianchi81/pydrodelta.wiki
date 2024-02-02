@@ -34,7 +34,9 @@ Export _curated_ timeseries in various formats for use as input in other forecas
 
 ## Create a model topology by defining nodes, variables and procedures that link them
 
-The pydro data model's base element is the __plan__, which has two main parts: the __topology__ and the __procedures__. 
+The pydro data model's root element is the __plan__, which has two main parts: the __topology__ and the __procedures__. 
+
+![pydro-data-model-image](https://github.com/jbianchi81/pydro-data-model/blob/main/model/pydro-data-model.jpg?raw=true)
 
 The __topology__ defines a list of __nodes__ which represent stations and basins. These nodes are identified with a _node_id_ and must contain one or many __variables__ each, which represent the hydrologic observed/simulated properties at that node (such as discharge, precipitation, etc.). They are identified with a _variable_id_ and may contain one or many ordered __series__, which contain the timestamped values. If __series__ are missing from a __variable__, it is assumed that observations are not available for said variable at said node. Additionally, __series_prono__ may be defined to represent timeseries of said variable at said node that are originated by an external modelling procedure. If __series__ are available, said __series_prono__ may be automatically fitted to the observed data by means of a linear regression. Such a procedure may be useful to extend the temporal extent of the variable into the forecast horizon so as to cover the full time domain of the __plan__. Finally, one or many __series_sim__ may be added and it is where simulated data (as a result of a __procedure__) will be stored. All series have a _series_id_ identifier which is used to read/write data from data source whether it be an alerta5DBIO instance or a csv file. 
 
