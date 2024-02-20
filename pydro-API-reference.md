@@ -13,3 +13,4 @@
 - [util](https://github.com/jbianchi81/pydrodelta/blob/main/doc/util.md)
 - [procedures: GenericLinearChannel](https://github.com/jbianchi81/pydrodelta/blob/main/doc/procedures.generic_linear_channel.md)
 - [procedures: LinearChannel](https://github.com/jbianchi81/pydrodelta/blob/main/doc/procedures.linear_channel.md)
+- [procedures: UHLinearChannel](https://github.com/jbianchi81/pydrodelta/blob/main/doc/procedures.uh_linear_channel.md)
