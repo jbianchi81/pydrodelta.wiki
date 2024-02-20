@@ -10,3 +10,6 @@
 - [DerivedNodeVariable](https://github.com/jbianchi81/pydrodelta/blob/main/doc/derived_node_variable.md)
 - [NodeSerie](https://github.com/jbianchi81/pydrodelta/blob/main/doc/node_serie.md)
 - [NodeSerieProno](https://github.com/jbianchi81/pydrodelta/blob/main/doc/node_serie_prono.md)
+- [util](https://github.com/jbianchi81/pydrodelta/blob/main/doc/util.md)
+- [procedures: GenericLinearChannel](https://github.com/jbianchi81/pydrodelta/blob/main/doc/procedures.generic_linear_channel.md)
+- [procedures: LinearChannel](https://github.com/jbianchi81/pydrodelta/blob/main/doc/procedures.linear_channel.md)
